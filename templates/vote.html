@@ -1,0 +1,176 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="voting-container">
+    <div class="voting-progress">
+        <div class="progress-step active">
+            <div class="step-icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <div class="step-text">Verified</div>
+        </div>
+        <div class="progress-step active">
+            <div class="step-icon">
+                <i class="fas fa-vote-yea"></i>
+            </div>
+            <div class="step-text">Voting</div>
+        </div>
+        <div class="progress-step">
+            <div class="step-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <div class="step-text">Complete</div>
+        </div>
+    </div>
+
+    <div class="card voting-card">
+        <div class="card-header">
+            <h2>Cast Your Vote</h2>
+            <div class="security-indicator">
+                <i class="fas fa-shield-alt"></i>
+                <span>Secure Connection</span>
+            </div>
+        </div>
+        
+        <div class="card-body">
+            <div class="voting-instructions">
+                <div class="instruction-icon">
+                    <i class="fas fa-info-circle"></i>
+                </div>
+                <p>Your vote is encrypted and anonymous. Select your preferred candidate below.</p>
+            </div>
+            
+            <form method="POST" id="votingForm">
+                <div class="form-group">
+                    <label>Select your candidate:</label>
+                    <div class="candidates-container">
+                        <div class="candidate-card" data-candidate="A">
+                            <div class="candidate-avatar">
+                                <img src="https://randomuser.me/api/portraits/men/1.jpg" alt="Candidate A">
+                            </div>
+                            <div class="candidate-info">
+                                <h3>Candidate A</h3>
+                                <p>Progressive Party</p>
+                            </div>
+                            <div class="candidate-radio">
+                                <input type="radio" name="candidate" value="Candidate A" id="candidateA" required>
+                                <label for="candidateA" class="radio-label"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="candidate-card" data-candidate="B">
+                            <div class="candidate-avatar">
+                                <img src="https://randomuser.me/api/portraits/women/2.jpg" alt="Candidate B">
+                            </div>
+                            <div class="candidate-info">
+                                <h3>Candidate B</h3>
+                                <p>Innovation Party</p>
+                            </div>
+                            <div class="candidate-radio">
+                                <input type="radio" name="candidate" value="Candidate B" id="candidateB">
+                                <label for="candidateB" class="radio-label"></label>
+                            </div>
+                        </div>
+                        
+                        <div class="candidate-card" data-candidate="C">
+                            <div class="candidate-avatar">
+                                <img src="https://randomuser.me/api/portraits/men/3.jpg" alt="Candidate C">
+                            </div>
+                            <div class="candidate-info">
+                                <h3>Candidate C</h3>
+                                <p>Unity Party</p>
+                            </div>
+                            <div class="candidate-radio">
+                                <input type="radio" name="candidate" value="Candidate C" id="candidateC">
+                                <label for="candidateC" class="radio-label"></label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="voting-actions">
+                    <button type="submit" class="btn btn-primary" id="submitVote">
+                        <i class="fas fa-lock"></i> Submit Encrypted Vote
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="security-details">
+        <div class="card">
+            <h2>How Your Vote is Protected</h2>
+            <div class="security-features">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>AES-256 Encryption</h3>
+                        <p>Your vote is encrypted with military-grade encryption before transmission</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-fingerprint"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Digital Signature</h3>
+                        <p>Your vote is signed with your private key to prevent tampering</p>
+                    </div>
+                </div>
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <div class="feature-content">
+                        <h3>Anonymity</h3>
+                        <p>Your vote cannot be traced back to you through our zero-knowledge proof system</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const candidateCards = document.querySelectorAll('.candidate-card');
+    const submitButton = document.getElementById('submitVote');
+    const votingForm = document.getElementById('votingForm');
+    
+    candidateCards.forEach(card => {
+        card.addEventListener('click', function() {
+            const radioInput = this.querySelector('input[type="radio"]');
+            radioInput.checked = true;
+            
+            // Visual feedback
+            candidateCards.forEach(c => c.classList.remove('selected'));
+            this.classList.add('selected');
+            
+            // Enable submit button if disabled
+            submitButton.disabled = false;
+            submitButton.classList.remove('disabled');
+        });
+    });
+    
+    votingForm.addEventListener('submit', function(e) {
+        const selectedCandidate = document.querySelector('input[name="candidate"]:checked');
+        if (!selectedCandidate) {
+            e.preventDefault();
+            alert('Please select a candidate before submitting your vote.');
+            return;
+        }
+        
+        // Show loading state
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Encrypting & Submitting...';
+        submitButton.disabled = true;
+        
+        // Simulate encryption delay
+        setTimeout(() => {
+            submitButton.innerHTML = '<i class="fas fa-check"></i> Vote Submitted';
+        }, 1500);
+    });
+});
+</script>
+{% endblock %}

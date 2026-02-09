@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Election Results</h2>
+    {% if results %}
+        <div class="results">
+            {% for candidate, votes in results.items() %}
+                <div class="result-item">
+                    <span class="candidate">{{ candidate }}:</span>
+                    <span class="votes">{{ votes }} votes</span>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>No votes have been cast yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

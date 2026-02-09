@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Voter Registration</h2>
+    <p>Create your secure voter account to participate in the election</p>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="voter_id">Voter ID:</label>
+            <input type="text" id="voter_id" name="voter_id" required placeholder="Enter your unique voter ID">
+        </div>
+        <button type="submit" class="btn">
+            <i class="fas fa-user-check"></i> Register
+        </button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Security Information</h2>
+    <p>When you register, our system generates a unique RSA key pair for you:</p>
+    <ul>
+        <li><strong>Public Key:</strong> Stored in our system to verify your identity</li>
+        <li><strong>Private Key:</strong> Provided only to you for signing your vote</li>
+    </ul>
+    <p>Your private key is never stored on our servers, ensuring only you can cast votes with your identity.</p>
+</div>
+{% endblock %}

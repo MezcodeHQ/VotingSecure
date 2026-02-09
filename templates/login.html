@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Voter Login</h2>
+    <p>Access your secure voting account</p>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="voter_id">Voter ID:</label>
+            <input type="text" id="voter_id" name="voter_id" required placeholder="Enter your voter ID">
+        </div>
+        <button type="submit" class="btn">
+            <i class="fas fa-sign-in-alt"></i> Login
+        </button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>Need to Register?</h2>
+    <p>If you haven't registered yet, you'll need to create an account before voting.</p>
+    <a href="{{ url_for('register') }}" class="btn">
+        <i class="fas fa-user-plus"></i> Register Now
+    </a>
+</div>
+{% endblock %}
